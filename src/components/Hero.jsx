@@ -9,13 +9,10 @@ const REST_REVEAL_DELAY = 1200; // ms – adjust to match your SplitText timing
 const Hero = () => {
   const [showRest, setShowRest] = useState(false);
 
-  // Replace this with your actual Google Drive sharing link
-  const GOOGLE_DRIVE_LINK =
-    "https://drive.google.com/file/d/1fraS5MsTe2QQw3QKhzNDnjEwTTGgrQK2/view?usp=sharing";
+  const GOOGLE_DRIVE_FILE_ID = "1YclPeVePjqVUiZ-Pa6QumZ614FHqf6jh";
 
-  // For direct download, use this format (replace YOUR_FILE_ID with actual ID)
-  const GOOGLE_DRIVE_DOWNLOAD_LINK =
-    "https://drive.google.com/uc?export=download&id=1fraS5MsTe2QQw3QKhzNDnjEwTTGgrQK2";
+  const GOOGLE_DRIVE_VIEW_LINK = `https://drive.google.com/file/d/${GOOGLE_DRIVE_FILE_ID}/view?usp=sharing`;
+  const GOOGLE_DRIVE_DOWNLOAD_LINK = `https://drive.google.com/uc?export=download&id=${GOOGLE_DRIVE_FILE_ID}`;
 
   useEffect(() => {
     const prefersReduced =
@@ -31,17 +28,12 @@ const Hero = () => {
   }, []);
 
   const handleResumeDownload = () => {
-    
-    // Method 2: Using Google Drive (Recommended)
-    // Open Google Drive link in new tab
-    window.open(GOOGLE_DRIVE_LINK, "_blank");
+    window.open(GOOGLE_DRIVE_VIEW_LINK, "_blank");
 
-    // Also trigger direct download after a small delay
     setTimeout(() => {
       const link = document.createElement("a");
       link.href = GOOGLE_DRIVE_DOWNLOAD_LINK;
-      link.download = "Abdulla-Resume.pdf";
-      link.target = "_blank";
+      link.download = "Abdulla_Resume.pdf";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

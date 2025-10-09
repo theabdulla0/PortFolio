@@ -91,8 +91,12 @@ const Contact = () => {
   };
 
   const socialLinks = [
-    { icon: Github, href: "https://github.com", label: "GitHub" },
-    { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
+    { icon: Github, href: "https://github.com/theabdulla0", label: "GitHub" },
+    {
+      icon: Linkedin,
+      href: "https://www.linkedin.com/in/theabdulla/",
+      label: "LinkedIn",
+    },
   ];
 
   return (
@@ -180,14 +184,6 @@ const Contact = () => {
           <div className="contact-content">
             <div className="relative border border-border rounded-lg p-6 md:p-8 bg-card/50 backdrop-blur-sm">
               {/* Decorative corners */}
-              <span
-                aria-hidden
-                className="absolute -top-px right-12 h-4 w-4 rotate-45 bg-background border-t border-l border-border"
-              />
-              <span
-                aria-hidden
-                className="absolute -bottom-px left-12 h-4 w-4 rotate-45 bg-background border-b border-r border-border"
-              />
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
