@@ -2,11 +2,20 @@ import React, { useEffect, useState } from "react";
 import { Button } from "./ui/button";
 import me from "../assets/profile.png";
 import SplitText from "./ui/SplitText";
+import { Download } from "lucide-react";
 
 const REST_REVEAL_DELAY = 1200; // ms – adjust to match your SplitText timing
 
 const Hero = () => {
   const [showRest, setShowRest] = useState(false);
+
+  // Replace this with your actual Google Drive sharing link
+  const GOOGLE_DRIVE_LINK =
+    "https://drive.google.com/file/d/1fraS5MsTe2QQw3QKhzNDnjEwTTGgrQK2/view?usp=sharing";
+
+  // For direct download, use this format (replace YOUR_FILE_ID with actual ID)
+  const GOOGLE_DRIVE_DOWNLOAD_LINK =
+    "https://drive.google.com/uc?export=download&id=1fraS5MsTe2QQw3QKhzNDnjEwTTGgrQK2";
 
   useEffect(() => {
     const prefersReduced =
@@ -20,6 +29,24 @@ const Hero = () => {
     );
     return () => clearTimeout(t);
   }, []);
+
+  const handleResumeDownload = () => {
+    
+    // Method 2: Using Google Drive (Recommended)
+    // Open Google Drive link in new tab
+    window.open(GOOGLE_DRIVE_LINK, "_blank");
+
+    // Also trigger direct download after a small delay
+    setTimeout(() => {
+      const link = document.createElement("a");
+      link.href = GOOGLE_DRIVE_DOWNLOAD_LINK;
+      link.download = "Abdulla-Resume.pdf";
+      link.target = "_blank";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }, 100);
+  };
 
   const restClass =
     (showRest
@@ -44,10 +71,10 @@ const Hero = () => {
             <div className="flex mt-15 md:mt-10 md:ml-20 ml-0 justify-center md:justify-start">
               {/* Aspect container (relative anchor) */}
               <div className="relative w-full mt-20 max-w-[380px] sm:max-w-[520px] md:w-[370px] aspect-[6/5.5]">
-                {/* “Hi, I’m Abdulla” centered above the frame, outside border */}
+                {/* "Hi, I'm Abdulla" centered above the frame, outside border */}
                 <div className="absolute -top-6 sm:-top-8 md:-top-7 inset-x-0 z-20 flex justify-center pointer-events-none">
                   <SplitText
-                    text="Hi, I’m Abdulla"
+                    text="Hi, I'm Abdulla"
                     tag="p"
                     className="font-mono text-lg sm:text-xl md:text-2xl text-foreground whitespace-nowrap leading-none"
                     splitType="chars"
@@ -72,7 +99,7 @@ const Hero = () => {
                   </span>
 
                   {/* Frame container */}
-                  <div className="absolute inset-0 border border-border bg-card overflow-visible">
+                  <div className="absolute inset-0 border border-border  bg-card overflow-visible">
                     {/* Top-right notch (cut) */}
                     <span
                       aria-hidden
@@ -162,14 +189,16 @@ const Hero = () => {
                 {/* Body */}
                 <div className="pt-6 pl-12 sm:pl-16 md:pl-24">
                   <p className="font-mono text-base leading-relaxed">
-                    As a full‑stack developer, I design and build end‑to‑end web applications. My focus is speed, scalability, and giving your team complete control
+                    As a full‑stack developer, I design and build end‑to‑end web
+                    applications. My focus is speed, scalability, and giving
+                    your team complete control
                   </p>
 
                   <div className="mt-6 sm:mt-8 flex flex-wrap gap-3">
                     <Button
                       size="lg"
                       asChild
-                      className="rounded-md bg-yellow-300 text-black hover:bg-yellow-300/90"
+                      className="group rounded-md bg-yellow-300 text-black hover:bg-yellow-300/90 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-300/50 hover:-translate-y-0.5"
                     >
                       <a href="#contact" className="font-mono">
                         Get in touch
@@ -179,12 +208,11 @@ const Hero = () => {
                     <Button
                       size="lg"
                       variant="ghost"
-                      className="rounded-md border border-gray-700 bg-transparent hover:bg-yellow-300 hover:border-amber-300"
-                      asChild
+                      className="group rounded-md border border-gray-700 bg-transparent hover:bg-yellow-300 hover:border-amber-300 transition-all duration-300 hover:-translate-y-0.5"
+                      onClick={handleResumeDownload}
                     >
-                      <a href="#projects" className="font-mono">
-                        Resume
-                      </a>
+                      <Download className="mr-2 h-4 w-4 group-hover:animate-bounce" />
+                      <span className="font-mono">Resume</span>
                     </Button>
                   </div>
                 </div>

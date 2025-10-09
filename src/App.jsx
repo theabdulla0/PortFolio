@@ -8,7 +8,7 @@ import { ThemeProvider } from "./components/ui/theme-provider";
 import TechStackMarquee from "./components/MernLogoLoop";
 import LoadingScreen from "./components/LoadingScreen";
 import About from "./components/About";
-
+import { Toaster } from "./components/ui/sonner";
 function App() {
   const [showLoading, setShowLoading] = useState(true);
 
@@ -33,6 +33,7 @@ function App() {
           <Footer />
         </div>
       )}
+      <Toaster position="top-right" richColors />
     </ThemeProvider>
   );
 }

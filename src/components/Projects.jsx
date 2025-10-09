@@ -1,71 +1,79 @@
+// src/components/Projects.jsx
+
 import React, { useEffect, useRef, useState, useMemo } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import Card from "./ui/card"; // Import the Card component
-import project1 from "../assets/image.png";
+import ProjectCard from "./ProjectCard"; // Make sure the path is correct
+import pet_care from "../assets/petcare.mp4";
+import ai_travel from "../assets/ai_travel.mp4";
+import fleet from "../assets/fleet.mp4";
+// Removed duplicate PetCareProject import
 
 // Base data with GitHub links added
 const baseData = [
   {
-    image: project1,
+    id: 1,
+    image: ai_travel,
+    mediaType: "video", // Changed to video to match import
     title: "AI Travel Management",
     label: "PROJECT_001",
     description:
       "An intelligent travel management system powered by AI for seamless trip planning.",
-    liveLink: "https://example.com/demo1",
-    githubLink: "https://github.com/username/ai-travel",
-    tech: ["React", "Node.js", "AI/ML"],
+    liveLink: "https://ai-travel-management.vercel.app/",
+    githubLink: "https://github.com/theabdulla0/Travel-Management",
+    tags: [
+      "React.js",
+      "express.js",
+      "MongoDB",
+      "JWT",
+      "bcrypt",
+      "TailwindCSS",
+      "shadcn",
+      "Gemini",
+    ],
   },
   {
-    image: "https://placehold.co/1200x800/111111/FFF?text=Noirve",
-    title: "Noirve",
+    id: 2,
+    image: pet_care,
+    mediaType: "video",
+    title: "Pet Care Platform",
     label: "PROJECT_002",
     description:
-      "A modern web experience with stunning visual effects and animations.",
-    liveLink: "https://example.com/demo2",
-    githubLink: "https://github.com/username/noirve",
-    tech: ["Vue", "Python", "WebGL"],
+      "A comprehensive pet care management system with appointment booking and health tracking.",
+    liveLink: "https://pet-care-ixun.vercel.app/",
+    githubLink: "https://github.com/theabdulla0/PetCare",
+    tags: ["React.js", "express.js", "MongoDB", "JWT", "bcrypt", "TailwindCSS"],
   },
   {
-    image: "https://placehold.co/1200x800/181818/FFF?text=Pulse",
-    title: "Pulse",
+    id: 3,
+    image: fleet,
+    mediaType: "video",
+    title: "Fleet Management", // Changed title to be more descriptive
     label: "PROJECT_003",
     description:
-      "Real-time data visualization platform with interactive 3D graphics.",
-    liveLink: "https://example.com/demo3",
-    githubLink: "https://github.com/username/pulse",
-    tech: ["Next.js", "Three.js", "GSAP"],
-  },
-  {
-    image: "https://placehold.co/1200x800/0f0f0f/FFF?text=Sentinel",
-    title: "Sentinel",
-    label: "PROJECT_004",
-    description:
-      "Advanced monitoring and analytics dashboard for modern applications.",
-    liveLink: "https://example.com/demo4",
-    githubLink: "https://github.com/username/sentinel",
-    tech: ["Angular", "D3.js", "WebRTC"],
+      "A robust system for managing vehicles, trips, and drivers with real-time updates.",
+    liveLink: "https://fleet-management-lake.vercel.app",
+    githubLink: "https://github.com/theabdulla0/FleetManagement",
+    tags: ["React.js", "express.js", "MongoDB", "JWT", "bcrypt", "TailwindCSS"],
   },
 ];
 
 const pad2 = (n) => String(n).padStart(2, "0");
 
 const Projects = ({ sectionRef }) => {
-  // Build a 3x dataset so we can loop and recenter without a visible jump
   const blockCount = 3;
   const data = useMemo(
     () => Array.from({ length: blockCount }, () => baseData).flat(),
     []
   );
   const baseLen = baseData.length;
-  const midOffset = baseLen; // middle block starts here
+  const midOffset = baseLen;
 
   const trackRef = useRef(null);
   const [positions, setPositions] = useState([]);
-  const [current, setCurrent] = useState(0); // logical index 0..baseLen-1
-  const isScrollingRef = useRef(false); // Flag to prevent infinite loop
+  const [current, setCurrent] = useState(0);
+  const isScrollingRef = useRef(false);
   const scrollTimeoutRef = useRef(null);
 
-  // Measure card positions
   const measure = () => {
     if (!trackRef.current) return;
     const cards = Array.from(trackRef.current.querySelectorAll("[data-card]"));
@@ -87,18 +95,15 @@ const Projects = ({ sectionRef }) => {
     };
   }, []);
 
-  // After measure, jump to the middle block (logical index 0)
   useEffect(() => {
     if (!trackRef.current || positions.length === 0) return;
-    const phys = midOffset; // middle block, first card
-    trackRef.current.scrollLeft = positions[phys] ?? 0; // instant, no smooth
+    const phys = midOffset;
+    trackRef.current.scrollLeft = positions[phys] ?? 0;
     setCurrent(0);
   }, [positions]);
 
-  // Map physical index (0..data.length-1) to logical index (0..baseLen-1)
   const physToLogical = (phys) => ((phys % baseLen) + baseLen) % baseLen;
 
-  // Find nearest physical index to scrollLeft
   const nearestPhysicalIndex = (left) => {
     if (positions.length === 0) return 0;
     let idx = 0;
@@ -113,11 +118,8 @@ const Projects = ({ sectionRef }) => {
     return idx;
   };
 
-  // Keep logical current in sync; recenter to middle block if scrolled near edges
   const onScroll = () => {
     if (!trackRef.current || positions.length === 0) return;
-
-    // Clear any existing timeout
     if (scrollTimeoutRef.current) {
       clearTimeout(scrollTimeoutRef.current);
     }
@@ -127,45 +129,34 @@ const Projects = ({ sectionRef }) => {
     const logical = physToLogical(phys);
     setCurrent(logical);
 
-    // Only recenter if not already scrolling programmatically
     if (!isScrollingRef.current) {
-      // If not in middle block, schedule a jump to equivalent card in the middle block
       if (phys < baseLen || phys >= baseLen * 2) {
         scrollTimeoutRef.current = setTimeout(() => {
           if (!trackRef.current) return;
           const physMid = midOffset + logical;
           isScrollingRef.current = true;
           trackRef.current.scrollLeft = positions[physMid] ?? left;
-
-          // Reset flag after a brief delay
           setTimeout(() => {
             isScrollingRef.current = false;
           }, 50);
-        }, 150); // Small delay to allow natural scrolling to settle
+        }, 150);
       }
     }
   };
 
   const goToLogical = (logical) => {
     if (!trackRef.current || positions.length === 0) return;
-
-    // Clear any pending scroll timeout
     if (scrollTimeoutRef.current) {
       clearTimeout(scrollTimeoutRef.current);
     }
-
     const wrapped = ((logical % baseLen) + baseLen) % baseLen;
     const physMid = midOffset + wrapped;
     isScrollingRef.current = true;
-
     trackRef.current.scrollTo({
       left: positions[physMid] ?? 0,
       behavior: "smooth",
     });
-
     setCurrent(wrapped);
-
-    // Reset flag after animation completes
     setTimeout(() => {
       isScrollingRef.current = false;
     }, 500);
@@ -175,97 +166,126 @@ const Projects = ({ sectionRef }) => {
   const next = () => goToLogical(current + 1);
 
   return (
-    <section ref={sectionRef} className="w-full relative">
+    <section
+      id="projects"
+      ref={sectionRef}
+      className="w-full relative py-20 md:py-28"
+    >
       <style>{`
-    .hide-scrollbar::-webkit-scrollbar { display: none; }
-    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  `}</style>
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      `}</style>
+
+      {/* Background grid */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 opacity-[0.04] bg-[repeating-linear-gradient(90deg,hsl(var(--foreground)/.25)_0_1px,transparent_1px_40px),repeating-linear-gradient(0deg,hsl(var(--foreground)/.25)_0_1px,transparent_1px_40px)]" />
+      </div>
 
       <div className="container mx-auto max-w-7xl px-4 xs:px-5 sm:px-6 py-10 xs:py-12 sm:py-16 md:py-20 md:px-14">
-        {/* Header / Controls - Fully Responsive */}
+        {/* Header Section */}
+        <div className="text-center mb-12">
+          <h2 className="text-4xl md:text-6xl font-extrabold uppercase tracking-tight mb-4">
+            Featured Projects
+          </h2>
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <div className="h-px bg-border flex-1 max-w-xs" />
+            <span className="text-xs md:text-sm font-mono uppercase tracking-wider text-foreground px-3">
+              Recent Work
+            </span>
+            <div className="h-px bg-border flex-1 max-w-xs" />
+          </div>
+        </div>
+
+        {/* Controls */}
         <div className="flex flex-col gap-3 sm:gap-4">
           <div className="flex flex-col xs:flex-row items-start xs:items-end justify-between gap-4">
-            {/* Top row on mobile - Counter and Navigation */}
             <div className="flex items-center justify-between w-full xs:w-auto xs:justify-start gap-4 xs:gap-6">
-              {/* Counter */}
               <div className="font-mono text-xs xs:text-sm sm:text-base tracking-widest flex items-center gap-1 xs:gap-2">
-                <span className="text-gray-500 dark:text-gray-400">[</span>
-                <span className="text-gray-900 dark:text-gray-100 font-semibold">
+                <span className="text-muted-foreground">[</span>
+                <span className="text-yellow-300 font-semibold">
                   {pad2(current + 1)}
                 </span>
-                <span className="text-gray-500 dark:text-gray-400">/</span>
-                <span className="text-gray-700 dark:text-gray-300">
-                  {pad2(baseLen)}
-                </span>
-                <span className="text-gray-500 dark:text-gray-400">]</span>
+                <span className="text-muted-foreground">/</span>
+                <span className="text-foreground">{pad2(baseLen)}</span>
+                <span className="text-muted-foreground">]</span>
               </div>
-
-              {/* Navigation arrows */}
               <div className="flex items-center gap-2 xs:gap-3">
                 <button
                   type="button"
                   onClick={prev}
                   aria-label="Previous"
-                  className="inline-flex h-8 w-8 xs:h-9 xs:w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-gray-300 dark:border-gray-700 transition-colors duration-200"
+                  className="inline-flex h-8 w-8 xs:h-9 xs:w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-border transition-all duration-300 hover:border-yellow-300/50 hover:bg-yellow-300/10"
                 >
-                  <ArrowLeft className="h-3.5 w-3.5 xs:h-4 xs:w-4 text-gray-700 dark:text-gray-300" />
+                  <ArrowLeft className="h-3.5 w-3.5 xs:h-4 xs:w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={next}
                   aria-label="Next"
-                  className="inline-flex h-8 w-8 xs:h-9 xs:w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-gray-300 dark:border-gray-700 transition-colors duration-200"
+                  className="inline-flex h-8 w-8 xs:h-9 xs:w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-border transition-all duration-300 hover:border-yellow-300/50 hover:bg-yellow-300/10"
                 >
-                  <ArrowRight className="h-3.5 w-3.5 xs:h-4 xs:w-4 text-gray-700 dark:text-gray-300" />
+                  <ArrowRight className="h-3.5 w-3.5 xs:h-4 xs:w-4" />
                 </button>
               </div>
             </div>
-
-            {/* Right side - CTA */}
             <div className="flex flex-col items-start xs:items-end w-full xs:w-auto">
-              <div className="font-mono text-[9px] xs:text-[10px] sm:text-xs uppercase tracking-[0.2em] xs:tracking-[0.25em] text-gray-500 dark:text-gray-400 mb-1.5 xs:mb-2">
+              <div className="font-mono text-[9px] xs:text-[10px] sm:text-xs uppercase tracking-[0.2em] xs:tracking-[0.25em] text-muted-foreground mb-1.5 xs:mb-2">
                 Projects Collection
               </div>
               <a
-                href="#experiments"
-                className="inline-flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-1.5 xs:px-4 xs:py-2 font-mono text-[10px] xs:text-xs sm:text-sm uppercase tracking-wider text-gray-700 dark:text-gray-300 transition-colors duration-200 w-full xs:w-auto"
+                href="#contact"
+                className="inline-flex items-center justify-center rounded-lg bg-yellow-300 text-black px-3 py-1.5 xs:px-4 xs:py-2 font-mono text-[10px] xs:text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 hover:bg-yellow-400 hover:-translate-y-0.5 w-full xs:w-auto"
               >
-                View All
+                Get in Touch
               </a>
             </div>
           </div>
-
-          {/* Divider */}
-          <div className="h-px w-full bg-gray-200 dark:bg-gray-800" />
+          <div className="h-px w-full bg-border" />
         </div>
 
-        {/* Horizontal scroller (looping) - Responsive gaps */}
+        {/* Horizontal scroller (looping) */}
         <div className="relative mt-6 xs:mt-8 group">
           <div
             ref={trackRef}
             onScroll={onScroll}
-            className="hide-scrollbar flex snap-x snap-mandatory gap-3 xs:gap-4 sm:gap-5 md:gap-6 overflow-x-auto pb-2 xs:pb-3 sm:pb-4"
-            style={{
-              msOverflowStyle: "none",
-              scrollbarWidth: "none",
-              WebkitScrollbar: { display: "none" },
-            }}
+            className="hide-scrollbar flex snap-x snap-mandatory gap-6 md:gap-8 overflow-x-auto pb-4"
           >
-            {data.map((p, i) => {
+            {data.map((project, i) => {
               const logicalIndex = i % baseLen;
               const isActive = logicalIndex === current;
 
               return (
-                <Card
-                  key={`${p.title}-${i}`}
-                  project={p}
-                  index={i}
-                  isActive={isActive}
-                  logicalIndex={logicalIndex}
-                />
+                <div
+                  key={`${project.title}-${i}`}
+                  data-card
+                  className={`flex-shrink-0 w-[85vw] xs:w-[75vw] sm:w-[60vw] md:w-[45vw] lg:w-[35vw] xl:w-[30vw] transition-all duration-500 ${
+                    isActive
+                      ? "scale-100 opacity-100"
+                      : "scale-95 opacity-60 hover:opacity-80"
+                  }`}
+                >
+                  {/* *** THE MAIN CHANGE IS HERE *** */}
+                  <ProjectCard project={project} isActive={isActive} />
+                </div>
               );
             })}
           </div>
+        </div>
+
+        {/* Dots Indicator */}
+        <div className="flex justify-center gap-2 mt-8">
+          {baseData.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => goToLogical(index)}
+              className={`h-2 transition-all duration-300 rounded-full ${
+                index === current
+                  ? "w-8 bg-yellow-300"
+                  : "w-2 bg-border hover:bg-foreground/30"
+              }`}
+              aria-label={`Go to project ${index + 1}`}
+            />
+          ))}
         </div>
       </div>
     </section>
