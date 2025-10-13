@@ -2,18 +2,23 @@
 
 import React, { useEffect, useRef, useState, useMemo } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import ProjectCard from "./ProjectCard"; // Make sure the path is correct
+import ProjectCard from "./ProjectCard";
 import pet_care from "../assets/petcare.mp4";
 import ai_travel from "../assets/ai_travel.mp4";
 import fleet from "../assets/fleet.mp4";
-// Removed duplicate PetCareProject import
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+// Register ScrollTrigger plugin
+gsap.registerPlugin(ScrollTrigger);
 
 // Base data with GitHub links added
 const baseData = [
   {
     id: 1,
     image: ai_travel,
-    mediaType: "video", // Changed to video to match import
+    mediaType: "video",
     title: "AI Travel Management",
     label: "PROJECT_001",
     description:
@@ -47,7 +52,7 @@ const baseData = [
     id: 3,
     image: fleet,
     mediaType: "video",
-    title: "Fleet Management", // Changed title to be more descriptive
+    title: "Fleet Management",
     label: "PROJECT_003",
     description:
       "A robust system for managing vehicles, trips, and drivers with real-time updates.",
@@ -73,6 +78,79 @@ const Projects = ({ sectionRef }) => {
   const [current, setCurrent] = useState(0);
   const isScrollingRef = useRef(false);
   const scrollTimeoutRef = useRef(null);
+
+  // GSAP Animations - Now inside the component
+  useGSAP(() => {
+    // Animate the section header
+    gsap.fromTo(
+      ".project-header",
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: "#projects",
+          start: "top 80%",
+          once: true,
+        },
+      }
+    );
+
+    // Animate the divider lines
+    gsap.fromTo(
+      ".project-divider",
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        duration: 0.8,
+        ease: "power2.inOut",
+        stagger: 0.2,
+        scrollTrigger: {
+          trigger: "#projects",
+          start: "top 80%",
+          once: true,
+        },
+      }
+    );
+
+    // Animate controls
+    gsap.fromTo(
+      ".project-controls",
+      { opacity: 0, x: -20 },
+      {
+        opacity: 1,
+        x: 0,
+        duration: 0.8,
+        delay: 0.3,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: "#projects",
+          start: "top 80%",
+          once: true,
+        },
+      }
+    );
+
+    // Animate project cards on initial load
+    gsap.fromTo(
+      "[data-card]",
+      { opacity: 0, y: 40 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".project-carousel",
+          start: "top 85%",
+          once: true,
+        },
+      }
+    );
+  }, []);
 
   const measure = () => {
     if (!trackRef.current) return;
@@ -183,21 +261,21 @@ const Projects = ({ sectionRef }) => {
 
       <div className="container mx-auto max-w-7xl px-4 xs:px-5 sm:px-6 py-10 xs:py-12 sm:py-16 md:py-20 md:px-14">
         {/* Header Section */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 project-header">
           <h2 className="text-4xl md:text-6xl font-extrabold uppercase tracking-tight mb-4">
             Featured Projects
           </h2>
           <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="h-px bg-border flex-1 max-w-xs" />
+            <div className="h-px bg-border flex-1 max-w-xs project-divider origin-left" />
             <span className="text-xs md:text-sm font-mono uppercase tracking-wider text-foreground px-3">
               Recent Work
             </span>
-            <div className="h-px bg-border flex-1 max-w-xs" />
+            <div className="h-px bg-border flex-1 max-w-xs project-divider origin-right" />
           </div>
         </div>
 
         {/* Controls */}
-        <div className="flex flex-col gap-3 sm:gap-4">
+        <div className="flex flex-col gap-3 sm:gap-4 project-controls">
           <div className="flex flex-col xs:flex-row items-start xs:items-end justify-between gap-4">
             <div className="flex items-center justify-between w-full xs:w-auto xs:justify-start gap-4 xs:gap-6">
               <div className="font-mono text-xs xs:text-sm sm:text-base tracking-widest flex items-center gap-1 xs:gap-2">
@@ -214,7 +292,7 @@ const Projects = ({ sectionRef }) => {
                   type="button"
                   onClick={prev}
                   aria-label="Previous"
-                  className="inline-flex h-8 w-8 xs:h-9 xs:w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-border transition-all duration-300 hover:border-yellow-300/50 hover:bg-yellow-300/10"
+                  className="inline-flex h-8 w-8 xs:h-9 xs:w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-border hover:bg-accent transition-colors"
                 >
                   <ArrowLeft className="h-3.5 w-3.5 xs:h-4 xs:w-4" />
                 </button>
@@ -222,7 +300,7 @@ const Projects = ({ sectionRef }) => {
                   type="button"
                   onClick={next}
                   aria-label="Next"
-                  className="inline-flex h-8 w-8 xs:h-9 xs:w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-border transition-all duration-300 hover:border-yellow-300/50 hover:bg-yellow-300/10"
+                  className="inline-flex h-8 w-8 xs:h-9 xs:w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-border hover:bg-accent transition-colors"
                 >
                   <ArrowRight className="h-3.5 w-3.5 xs:h-4 xs:w-4" />
                 </button>
@@ -232,19 +310,13 @@ const Projects = ({ sectionRef }) => {
               <div className="font-mono text-[9px] xs:text-[10px] sm:text-xs uppercase tracking-[0.2em] xs:tracking-[0.25em] text-muted-foreground mb-1.5 xs:mb-2">
                 Projects Collection
               </div>
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center rounded-lg bg-yellow-300 text-black px-3 py-1.5 xs:px-4 xs:py-2 font-mono text-[10px] xs:text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 hover:bg-yellow-400 hover:-translate-y-0.5 w-full xs:w-auto"
-              >
-                Get in Touch
-              </a>
             </div>
           </div>
           <div className="h-px w-full bg-border" />
         </div>
 
         {/* Horizontal scroller (looping) */}
-        <div className="relative mt-6 xs:mt-8 group">
+        <div className="relative mt-6 xs:mt-8 project-carousel">
           <div
             ref={trackRef}
             onScroll={onScroll}
@@ -258,13 +330,10 @@ const Projects = ({ sectionRef }) => {
                 <div
                   key={`${project.title}-${i}`}
                   data-card
-                  className={`flex-shrink-0 w-[85vw] xs:w-[75vw] sm:w-[60vw] md:w-[45vw] lg:w-[35vw] xl:w-[30vw] transition-all duration-500 ${
-                    isActive
-                      ? "scale-100 opacity-100"
-                      : "scale-95 opacity-60 hover:opacity-80"
+                  className={`flex-shrink-0 w-[85vw] xs:w-[75vw] sm:w-[60vw] md:w-[45vw] lg:w-[35vw] xl:w-[30vw] ${
+                    isActive ? "active-card" : ""
                   }`}
                 >
-                  {/* *** THE MAIN CHANGE IS HERE *** */}
                   <ProjectCard project={project} isActive={isActive} />
                 </div>
               );

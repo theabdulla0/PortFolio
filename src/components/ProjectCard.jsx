@@ -9,6 +9,7 @@ import {
 import { Button } from "./ui/button";
 import { Github, ExternalLink, Play, VideoOff } from "lucide-react";
 import { useState, useRef } from "react";
+import { BinaryTextAuto } from "./ui/BinaryTextAuto";
 
 const ProjectCard = ({ project }) => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -47,7 +48,7 @@ const ProjectCard = ({ project }) => {
               ref={videoRef}
               src={project.image} // FIX: Use the video source from the project prop
               poster={project.poster} // Use a poster image for faster initial load
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              className="w-full h-full object-cover transition-transform duration-500 "
               muted
               loop // This ensures the video loops continuously on hover
               playsInline
@@ -98,7 +99,7 @@ const ProjectCard = ({ project }) => {
               key={tag}
               className="text-xs font-semibold px-2.5 py-1 bg-secondary text-secondary-foreground rounded-full"
             >
-              {tag}
+              <BinaryTextAuto text={tag} />
             </span>
           ))}
         </div>

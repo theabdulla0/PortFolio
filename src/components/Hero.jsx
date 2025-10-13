@@ -3,13 +3,14 @@ import { Button } from "./ui/button";
 import me from "../assets/profile.png";
 import SplitText from "./ui/SplitText";
 import { Download } from "lucide-react";
+import { BinaryTextAuto } from "./ui/BinaryTextAuto";
 
 const REST_REVEAL_DELAY = 1200; // ms – adjust to match your SplitText timing
 
 const Hero = () => {
   const [showRest, setShowRest] = useState(false);
 
-  const GOOGLE_DRIVE_FILE_ID = "1YclPeVePjqVUiZ-Pa6QumZ614FHqf6jh";
+  const GOOGLE_DRIVE_FILE_ID = "1nxlX4GDepQZ4ezbCwinxv5nGZ5NeAlRf";
 
   const GOOGLE_DRIVE_VIEW_LINK = `https://drive.google.com/file/d/${GOOGLE_DRIVE_FILE_ID}/view?usp=sharing`;
   const GOOGLE_DRIVE_DOWNLOAD_LINK = `https://drive.google.com/uc?export=download&id=${GOOGLE_DRIVE_FILE_ID}`;
@@ -193,18 +194,21 @@ const Hero = () => {
                       className="group rounded-md bg-yellow-300 text-black hover:bg-yellow-300/90 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-300/50 hover:-translate-y-0.5"
                     >
                       <a href="#contact" className="font-mono">
-                        Get in touch
+                        <BinaryTextAuto text="Get in touch" />
                       </a>
                     </Button>
 
                     <Button
                       size="lg"
                       variant="ghost"
-                      className="group rounded-md border border-gray-700 bg-transparent hover:bg-yellow-300 hover:border-amber-300 transition-all duration-300 hover:-translate-y-0.5"
+                      className="group rounded-md border hover:text-black border-gray-700 bg-transparent hover:bg-yellow-300 hover:border-amber-300 transition-all duration-300 hover:-translate-y-0.5"
                       onClick={handleResumeDownload}
                     >
                       <Download className="mr-2 h-4 w-4 group-hover:animate-bounce" />
-                      <span className="font-mono">Resume</span>
+                      <span className="font-mono">
+                        {" "}
+                        <BinaryTextAuto text="Resume" />
+                      </span>
                     </Button>
                   </div>
                 </div>

@@ -3,7 +3,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Terminal } from "lucide-react";
+import { Menu, X, Terminal, ChevronRight, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Switch from "./ui/Switch";
 import { BinaryTextAuto } from "./ui/BinaryTextAuto";
@@ -14,17 +14,12 @@ const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
   const [isScrolled, setIsScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
 
-  // Scroll progress bar + sticky bg behavior
+  // Handle scroll for navbar background
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
       setIsScrolled(y > 50);
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress = (y / docHeight) * 100;
-      setScrollProgress(progress);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -32,7 +27,7 @@ const Navbar = () => {
 
   // Active section tracking
   useEffect(() => {
-    const sections = ["hero", "projects", "contact"];
+    const sections = ["hero", "about", "projects", "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -101,7 +96,7 @@ const Navbar = () => {
     });
   }, []);
 
-  // OPEN animation (slide in from right) - smoother
+  // OPEN animation with backdrop fade
   useGSAP(() => {
     if (mobileMenuOpen) {
       gsap.set(".mobile-menu-container", {
@@ -109,33 +104,86 @@ const Navbar = () => {
         visibility: "visible",
       });
       const tl = gsap.timeline();
+
+      // Fade in backdrop
       tl.fromTo(
-        ".mobile-menu-panel",
-        { x: "100%" },
-        { x: "0%", duration: 0.65, ease: "expo.inOut" }
-      ).fromTo(
-        ".mobile-link",
-        { x: 24, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: "power2.out" },
-        "-=0.15"
-      );
+        ".mobile-backdrop",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.3, ease: "power2.out" }
+      )
+        // Slide in panel
+        .fromTo(
+          ".mobile-menu-panel",
+          { x: "100%" },
+          { x: "0%", duration: 0.5, ease: "expo.out" },
+          "-=0.2"
+        )
+        // Animate content
+        .fromTo(
+          ".mobile-menu-header",
+          { opacity: 0, y: -20 },
+          { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" },
+          "-=0.2"
+        )
+        .fromTo(
+          ".mobile-link",
+          { x: 30, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.3,
+            stagger: 0.05,
+            ease: "power2.out",
+          },
+          "-=0.1"
+        )
+        .fromTo(
+          ".mobile-menu-footer",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.3, ease: "power2.out" },
+          "-=0.1"
+        );
     }
   }, [mobileMenuOpen]);
 
-  // CLOSE animation (slide out to right) - smoother
+  // CLOSE animation
   const handleCloseMenu = () => {
     const tl = gsap.timeline({ onComplete: () => setMobileMenuOpen(false) });
-    tl.to(".mobile-link", {
-      x: 24,
+    tl.to(".mobile-menu-footer", {
       opacity: 0,
-      duration: 0.25,
-      stagger: { from: "end", amount: 0.15 },
+      duration: 0.2,
       ease: "power2.in",
     })
       .to(
+        ".mobile-link",
+        {
+          x: 30,
+          opacity: 0,
+          duration: 0.2,
+          stagger: { from: "end", amount: 0.1 },
+          ease: "power2.in",
+        },
+        "-=0.1"
+      )
+      .to(
+        ".mobile-menu-header",
+        {
+          opacity: 0,
+          y: -20,
+          duration: 0.2,
+          ease: "power2.in",
+        },
+        "-=0.1"
+      )
+      .to(
         ".mobile-menu-panel",
-        { x: "100%", duration: 0.6, ease: "expo.inOut" },
-        "-=0.05"
+        { x: "100%", duration: 0.4, ease: "expo.in" },
+        "-=0.1"
+      )
+      .to(
+        ".mobile-backdrop",
+        { opacity: 0, duration: 0.3, ease: "power2.in" },
+        "-=0.3"
       )
       .set(".mobile-menu-container", { autoAlpha: 0, visibility: "hidden" });
   };
@@ -148,27 +196,21 @@ const Navbar = () => {
   };
 
   const navLinks = [
-    { name: "About", id: "hero" },
-    { name: "Projects", id: "projects" },
-    { name: "Contact", id: "contact" },
+    { name: "Home", id: "hero", icon: "01" },
+    { name: "About", id: "about", icon: "02" },
+    { name: "Projects", id: "projects", icon: "03" },
   ];
 
   return (
     <>
-      {/* Progress Bar */}
-      <div className="fixed top-0 left-0 right-0 z-[60] h-0.5 bg-muted/10">
-        <div
-          className="h-full bg-foreground transition-all duration-200"
-          style={{ width: `${scrollProgress}%` }}
-        />
-      </div>
-
       <nav
         role="navigation"
         aria-label="Main navigation"
         className={cn(
           "navbar fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          isScrolled ? "bg-background shadow-sm" : "bg-background"
+          isScrolled
+            ? "bg-background/95 backdrop-blur-md shadow-sm border-b"
+            : "bg-background border-b border-border"
         )}
       >
         <div className="container mx-auto px-6 py-4">
@@ -184,7 +226,7 @@ const Navbar = () => {
                 <span className="text-xl font-bold tracking-tight text-foreground">
                   <BinaryTextAuto text="<Abdulla/>" />
                 </span>
-                <span className="text-xs opacity-60">
+                <span className="text-xs text-muted-foreground">
                   <BinaryTextAuto text="developer" />
                 </span>
               </div>
@@ -208,7 +250,7 @@ const Navbar = () => {
                     )}
                   >
                     {isActive && (
-                      <span className="absolute -left-3 top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-foreground" />
+                      <span className="absolute -left-3 top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-primary" />
                     )}
                     <span className="relative inline-block">
                       <BinaryTextAuto text={link.name.toUpperCase()} />
@@ -243,78 +285,121 @@ const Navbar = () => {
                 size="icon"
                 aria-label="Open menu"
                 onClick={() => setMobileMenuOpen(true)}
+                className="relative"
               >
                 <Menu className="h-5 w-5" />
               </Button>
             </div>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-border" />
       </nav>
 
-      {/* Mobile Menu - 70% width, solid yellow, smooth */}
+      {/* Enhanced Mobile Menu */}
       {mobileMenuOpen && (
         <div
           role="dialog"
           aria-modal="true"
           className="mobile-menu-container fixed inset-0 z-[70] md:hidden invisible"
         >
-          {/* Slide-in panel (70% width) */}
+          {/* Backdrop overlay */}
           <div
-            className="mobile-menu-panel absolute top-0 right-0 h-full w-[70%] bg-yellow-300 text-neutral-900 p-8 pt-12 flex flex-col overflow-y-auto"
+            className="mobile-backdrop absolute inset-0 bg-background/80 backdrop-blur-sm"
+            onClick={handleCloseMenu}
+          />
+
+          {/* Slide-in panel with theme-aware background */}
+          <div
+            className="mobile-menu-panel absolute top-0 right-0 h-full w-[75%] max-w-sm 
+                       bg-card border-l shadow-2xl flex flex-col overflow-y-auto"
             style={{ willChange: "transform" }}
           >
-            {/* Header */}
-            <div className="flex items-center justify-between mb-10">
-              <span className="font-mono text-base">Navigation</span>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Close menu"
-                onClick={handleCloseMenu}
-                className="rounded-full"
-              >
-                <X className="h-6 w-6" />
-              </Button>
-            </div>
+            {/* Content container */}
+            <div className="relative flex flex-col h-full p-6">
+              {/* Header */}
+              <div className="mobile-menu-header flex items-center justify-between mb-8">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-primary" />
+                  <span className="font-mono text-sm text-muted-foreground">
+                    MENU
+                  </span>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Close menu"
+                  onClick={handleCloseMenu}
+                  className="rounded-full"
+                >
+                  <X className="h-5 w-5" />
+                </Button>
+              </div>
 
-            {/* Links - bigger and touch-friendly */}
-            <div className="grid gap-3">
-              {navLinks.map((link) => {
-                const isActive = activeSection === link.id;
-                return (
-                  <button
-                    key={link.id}
-                    onClick={() => scrollToSection(link.id)}
-                    className={cn(
-                      "mobile-link w-full text-left rounded-xl px-5 py-4 font-mono",
-                      "text-xl font-semibold transition-colors",
-                      isActive
-                        ? "bg-neutral-900 text-yellow-100"
-                        : "hover:bg-neutral-900/10"
-                    )}
-                  >
-                    {isActive && (
-                      <span className="mr-2 align-middle">&gt;</span>
-                    )}
-                    {link.name.toUpperCase()}
-                  </button>
-                );
-              })}
+              {/* Navigation Links */}
+              <nav className="flex-1 space-y-2">
+                {navLinks.map((link) => {
+                  const isActive = activeSection === link.id;
+                  return (
+                    <button
+                      key={link.id}
+                      onClick={() => scrollToSection(link.id)}
+                      className={cn(
+                        "mobile-link w-full text-left rounded-xl px-4 py-4",
+                        "flex items-center justify-between group",
+                        "transition-all duration-200",
+                        isActive
+                          ? "bg-primary/10 border border-primary/20"
+                          : "hover:bg-accent border border-transparent"
+                      )}
+                    >
+                      <div className="flex items-center gap-4">
+                        <span
+                          className={cn(
+                            "text-xs font-mono",
+                            isActive ? "text-primary" : "text-muted-foreground"
+                          )}
+                        >
+                          {link.icon}
+                        </span>
+                        <span
+                          className={cn(
+                            "text-lg font-medium",
+                            isActive
+                              ? "text-foreground"
+                              : "text-muted-foreground"
+                          )}
+                        >
+                          {link.name}
+                        </span>
+                      </div>
+                      <ChevronRight
+                        className={cn(
+                          "h-4 w-4 transition-transform",
+                          isActive
+                            ? "text-primary translate-x-1"
+                            : "text-muted-foreground group-hover:translate-x-1"
+                        )}
+                      />
+                    </button>
+                  );
+                })}
 
-              {/* CTA */}
-              <Button
-                variant="default"
-                className="mt-6 w-full py-6 text-lg font-mono"
-                onClick={() => scrollToSection("contact")}
-              >
-                <BinaryTextAuto text="GET IN TOUCH" />
-              </Button>
-            </div>
+                {/* CTA Button */}
+                <Button
+                  variant="default"
+                  className="mobile-link mt-6 w-full py-4"
+                  onClick={() => scrollToSection("contact")}
+                >
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  GET IN TOUCH
+                </Button>
+              </nav>
 
-            {/* Footer (optional) */}
-            <div className="mt-auto pt-8 text-sm opacity-70 font-mono">
-              Press ESC or tap close to dismiss
+              {/* Footer */}
+              <div className="mobile-menu-footer mt-auto pt-6 border-t">
+                <p className="text-xs text-muted-foreground text-center font-mono">
+                  ESC to close • © 2024
+                </p>
+              </div>
             </div>
           </div>
         </div>

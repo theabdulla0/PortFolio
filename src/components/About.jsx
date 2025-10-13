@@ -3,6 +3,7 @@ import { Button } from "./ui/button";
 import SplitText from "./ui/SplitText";
 import me from "../assets/profile.png";
 import { BinaryTextAuto } from "./ui/BinaryTextAuto";
+import { useTheme } from "./ui/theme-provider";
 
 // The skills list is already perfect for a MERN developer.
 const skills = [
@@ -21,6 +22,7 @@ const skills = [
 ];
 
 const About = () => {
+  const { theme } = useTheme();
   return (
     <section id="about" className="relative px-6 py-20 md:py-28">
       {/* subtle background grid */}
@@ -50,8 +52,8 @@ const About = () => {
                     className="absolute -bottom-px left-14 h-4 w-4 rotate-45 bg-background border-b border-r border-border"
                   />
                   <img
-                    src={`https://camo.githubusercontent.com/5046cb083418fd1922b7f5990e594c3bb06f5d87e5516cd8839ae0aa48b3aec4/68747470733a2f2f696d616765732e73717561726573706163652d63646e2e636f6d2f636f6e74656e742f76312f3537363966633430316236333162616231616464623261622f313534313538303631313632342d5445363451474b524a4738535741495553374e532f6b6531375a77644742546f6464493870446d34386b506f73776c7a6a53564d4d2d53784f703743563539425a772d7a505067646e346a557756634a45315a7657515578776b6d794578676c4e714770304976544a5a616d574c49327a76595748384b332d735f3479737a63703272795449304871544f6161556f68724938504936465879386339505774426c7141566c555335697a7064634958445a71445976707252715a32395077306f2f636f64696e672d667265616b2e676966`}
-                    alt="Abdulla portrait"
+                    src={`${theme == "light" ? "https://camo.githubusercontent.com/5046cb083418fd1922b7f5990e594c3bb06f5d87e5516cd8839ae0aa48b3aec4/68747470733a2f2f696d616765732e73717561726573706163652d63646e2e636f6d2f636f6e74656e742f76312f3537363966633430316236333162616231616464623261622f313534313538303631313632342d5445363451474b524a4738535741495553374e532f6b6531375a77644742546f6464493870446d34386b506f73776c7a6a53564d4d2d53784f703743563539425a772d7a505067646e346a557756634a45315a7657515578776b6d794578676c4e714770304976544a5a616d574c49327a76595748384b332d735f3479737a63703272795449304871544f6161556f68724938504936465879386339505774426c7141566c555335697a7064634958445a71445976707252715a32395077306f2f636f64696e672d667265616b2e676966" : "https://i.pinimg.com/originals/90/70/32/9070324cdfc07c68d60eed0c39e77573.gif"}  `}
+                    alt="coder"
                     className="absolute inset-0 h-full w-full object-cover select-none"
                     draggable="false"
                   />
@@ -65,7 +67,7 @@ const About = () => {
             {/* heading */}
             <div className="mb-8">
               <SplitText
-                text="Why partner with me?"
+                text="About me?"
                 tag="h2"
                 className="uppercase font-extrabold tracking-tight text-5xl sm:text-6xl md:text-7xl leading-[0.9]"
                 splitType="chars"
@@ -151,7 +153,7 @@ const About = () => {
                         }}
                       >
                         <span className="relative">
-                          {s}
+                          <BinaryTextAuto text={s} />
                           <span className="absolute inset-0 blur-sm bg-yellow-300/0 group-hover:bg-yellow-300/20 transition-all duration-300" />
                         </span>
                       </span>
@@ -166,9 +168,12 @@ const About = () => {
                     asChild
                     className="group relative overflow-hidden rounded-md bg-yellow-300 text-black font-mono transition-all duration-300 hover:bg-yellow-400 hover:shadow-lg hover:shadow-yellow-300/50 hover:-translate-y-0.5"
                   >
-                    <a href="#project" className="relative z-10">
+                    <a href="#projects" className="relative z-10">
+                      {" "}
                       <span className="absolute inset-0 bg-gradient-to-r from-yellow-400 to-yellow-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                      <span className="relative">Projects</span>
+                      <span className="relative">
+                        <BinaryTextAuto text="Projects" />
+                      </span>
                     </a>
                   </Button>
                   <Button
@@ -176,7 +181,9 @@ const About = () => {
                     size="lg"
                     className="font-mono transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5"
                   >
-                    <a href="#contact">Contact me</a>
+                    <a href="#contact">
+                      <BinaryTextAuto text="Contact me" />
+                    </a>
                   </Button>
                 </div>
               </div>
