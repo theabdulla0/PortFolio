@@ -10,7 +10,7 @@ const REST_REVEAL_DELAY = 1200; // ms – adjust to match your SplitText timing
 const Hero = () => {
   const [showRest, setShowRest] = useState(false);
 
-  const GOOGLE_DRIVE_FILE_ID = "1nxlX4GDepQZ4ezbCwinxv5nGZ5NeAlRf";
+  const GOOGLE_DRIVE_FILE_ID = "1FQ0MrGx66hudd-wv3Hh9gKC3rfIcXv65";
 
   const GOOGLE_DRIVE_VIEW_LINK = `https://drive.google.com/file/d/${GOOGLE_DRIVE_FILE_ID}/view?usp=sharing`;
   const GOOGLE_DRIVE_DOWNLOAD_LINK = `https://drive.google.com/uc?export=download&id=${GOOGLE_DRIVE_FILE_ID}`;
