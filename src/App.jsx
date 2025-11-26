@@ -9,7 +9,9 @@ import TechStackMarquee from "./components/MernLogoLoop";
 import LoadingScreen from "./components/LoadingScreen";
 import About from "./components/About";
 import { Toaster } from "./components/ui/sonner";
+
 function App() {
+  // Loading screen shows for 1 second - just long enough to create anticipation
   const [showLoading, setShowLoading] = useState(true);
 
   return (

@@ -5,11 +5,14 @@ import SplitText from "./ui/SplitText";
 import { Download } from "lucide-react";
 import { BinaryTextAuto } from "./ui/BinaryTextAuto";
 
+// Delay before showing the rest of content - 1.2s feels smooth after the name animation
 const REST_REVEAL_DELAY = 1200;
 
 const Hero = () => {
   const [showRest, setShowRest] = useState(false);
-  const GOOGLE_DRIVE_FILE_ID = "1M18n0SyPy9kMIi28H-z4p1ecd9SboRsJ";
+  
+  // Resume stored on Google Drive - easier to update than hosting locally
+  const GOOGLE_DRIVE_FILE_ID = "14N4KVv11AzPEdtiS5uq_-_bjk8CEHumh";
 
   const GOOGLE_DRIVE_VIEW_LINK = `https://drive.google.com/file/d/${GOOGLE_DRIVE_FILE_ID}/view?usp=sharing`;
   const GOOGLE_DRIVE_DOWNLOAD_LINK = `https://drive.google.com/uc?export=download&id=${GOOGLE_DRIVE_FILE_ID}`;
@@ -27,6 +30,7 @@ const Hero = () => {
     return () => clearTimeout(t);
   }, []);
 
+  // Opens resume in new tab AND triggers download - best UX I found
   const handleResumeDownload = () => {
     window.open(GOOGLE_DRIVE_VIEW_LINK, "_blank");
 

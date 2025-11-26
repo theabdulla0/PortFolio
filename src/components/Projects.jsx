@@ -1,19 +1,22 @@
-// src/components/Projects.jsx
+// Projects showcase component
+// Implements infinite carousel with GSAP animations
+// The carousel logic was tricky to get right - had to implement triple buffering for smooth infinite scroll
 
 import React, { useEffect, useRef, useState, useMemo } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import ProjectCard from "./ProjectCard";
 import pet_care from "../assets/petcare.mp4";
-import ai_travel from "../assets/ai_travel.mp4";
+import ai_travel from "../assets/AITravel.mp4";
 import fleet from "../assets/fleet.mp4";
+import QuizGame from "../assets/QuizGame.mp4";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-// Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 
-// Base data with GitHub links added
+// My project portfolio - keeping this as a const array for easy updates
+// TODO: Maybe move this to a separate data file later?
 const baseData = [
   {
     id: 1,
@@ -23,16 +26,16 @@ const baseData = [
     label: "PROJECT_001",
     description:
       "An intelligent travel management system powered by AI for seamless trip planning.",
-    liveLink: "https://ai-travel-management.vercel.app/",
-    githubLink: "https://github.com/theabdulla0/Travel-Management",
+    liveLink: "https://ai-travel-management-five.vercel.app",
+    githubLink: "https://github.com/theabdulla0/AI-Travel-Management.git",
     tags: [
       "React.js",
+      "Next.js",
       "express.js",
       "MongoDB",
-      "JWT",
-      "bcrypt",
       "TailwindCSS",
       "shadcn",
+      "aceternity",
       "Gemini",
     ],
   },
@@ -60,18 +63,40 @@ const baseData = [
     githubLink: "https://github.com/theabdulla0/FleetManagement",
     tags: ["React.js", "express.js", "MongoDB", "JWT", "bcrypt", "TailwindCSS"],
   },
+  {
+    id:4,
+    image:QuizGame,
+    mediaType:"video",
+    title:"Quiz Game",
+    label:"PROJECT_004",
+    description:"React + shadcn/ui quiz app: test coding skills, track progress, get instant feedback",
+    liveLink:"https://quiz-game-six-alpha.vercel.app/",
+    githubLink:"https://github.com/theabdulla0/Quiz-Game.git",
+    tags:[
+      "React.js",
+      "express.js",
+      "MongoDB",
+      "JWT",
+      "bcrypt",
+      "TailwindCSS",
+      "shadcn",
+    ]
+  }
 ];
 
+// Simple helper to format numbers like "01", "02" etc - keeps the counter looking clean
 const pad2 = (n) => String(n).padStart(2, "0");
 
 const Projects = ({ sectionRef }) => {
+  // Creating 3 copies of projects for infinite scroll effect
+  // This gives us prev-current-next blocks to loop seamlessly
   const blockCount = 3;
   const data = useMemo(
     () => Array.from({ length: blockCount }, () => baseData).flat(),
     []
   );
   const baseLen = baseData.length;
-  const midOffset = baseLen;
+  const midOffset = baseLen; // start position in middle block
 
   const trackRef = useRef(null);
   const [positions, setPositions] = useState([]);
@@ -79,9 +104,10 @@ const Projects = ({ sectionRef }) => {
   const isScrollingRef = useRef(false);
   const scrollTimeoutRef = useRef(null);
 
-  // GSAP Animations - Now inside the component
+  // GSAP animations for entrance effects
+  // Spent some time tweaking the delays and stagger values to get the right feel
   useGSAP(() => {
-    // Animate the section header
+    // Fade in the section header first
     gsap.fromTo(
       ".project-header",
       { opacity: 0, y: 30 },
@@ -152,6 +178,8 @@ const Projects = ({ sectionRef }) => {
     );
   }, []);
 
+  // Measure card positions for smooth scrolling
+  // Need to recalculate on resize since card widths can change
   const measure = () => {
     if (!trackRef.current) return;
     const cards = Array.from(trackRef.current.querySelectorAll("[data-card]"));
@@ -207,8 +235,12 @@ const Projects = ({ sectionRef }) => {
     const logical = physToLogical(phys);
     setCurrent(logical);
 
+    // This is the magic that makes infinite scroll work -
+    // when user scrolls to edge blocks, we snap them back to middle block
+
     if (!isScrollingRef.current) {
       if (phys < baseLen || phys >= baseLen * 2) {
+        // 150ms delay feels right - not too jumpy, not too slow
         scrollTimeoutRef.current = setTimeout(() => {
           if (!trackRef.current) return;
           const physMid = midOffset + logical;

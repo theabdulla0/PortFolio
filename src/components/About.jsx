@@ -5,7 +5,8 @@ import me from "../assets/profile.png";
 import { BinaryTextAuto } from "./ui/BinaryTextAuto";
 import { useTheme } from "./ui/theme-provider";
 
-// The skills list is already perfect for a MERN developer.
+// My tech stack - these are the tools I'm most comfortable with
+// React & Node are my bread and butter, GSAP animations are just fun to work with
 const skills = [
   "JavaScript",
   "TypeScript",
@@ -106,7 +107,7 @@ const About = () => {
                   user experiences powered by solid technical foundations.
                 </p>
 
-                {/* quick stats - with BinaryTextAuto for "Projects Shipped" */}
+                {/* Some quick stats about my work */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3">
                   <div className="group rounded-md border border-border p-4 transition-all duration-300 hover:border-foreground/20 hover:shadow-md hover:-translate-y-1">
                     <div className="text-3xl font-extrabold">3+</div>
@@ -115,7 +116,7 @@ const About = () => {
                     </div>
                   </div>
 
-                  {/* Projects Shipped with BinaryTextAuto effect */}
+                  {/* Added special hover effect here - it's my favorite stat card */}
                   <div className="group rounded-md border border-border p-4 transition-all duration-300 hover:border-yellow-300/50 hover:shadow-md hover:shadow-yellow-300/20 hover:-translate-y-1 relative overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-br from-yellow-300/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     <div className="relative">

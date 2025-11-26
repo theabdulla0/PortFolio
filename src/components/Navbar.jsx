@@ -15,7 +15,7 @@ const Navbar = () => {
   const [activeSection, setActiveSection] = useState("hero");
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // Handle scroll for navbar background
+  // Add background blur after scrolling a bit - 50px threshold feels natural
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
@@ -25,7 +25,7 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Active section tracking
+  // Track which section user is viewing - highlights nav link accordingly
   useEffect(() => {
     const sections = ["hero", "about", "projects", "contact"];
     const observer = new IntersectionObserver(
@@ -60,7 +60,7 @@ const Navbar = () => {
     return () => window.removeEventListener("keydown", onKey);
   }, [mobileMenuOpen]);
 
-  // Navbar entrance + subtle icon float
+  // Entrance animation sequence - tweaked the timing to feel smooth
   useGSAP(() => {
     const tl = gsap.timeline();
     tl.fromTo(
@@ -87,6 +87,7 @@ const Navbar = () => {
         "-=0.2"
       );
 
+    // Subtle floating animation for the terminal icon - adds some life
     gsap.to(".logo-icon", {
       y: -2,
       duration: 2,
@@ -96,7 +97,7 @@ const Navbar = () => {
     });
   }, []);
 
-  // OPEN animation with backdrop fade
+  // Mobile menu slide-in animation - spent time getting this to feel right
   useGSAP(() => {
     if (mobileMenuOpen) {
       gsap.set(".mobile-menu-container", {

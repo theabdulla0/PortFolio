@@ -13,8 +13,8 @@ import emailjs from "@emailjs/browser";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Initialize EmailJS with your public key
-emailjs.init("m2jfb_u3RDV3iI6qk"); // Replace with your actual public key
+// EmailJS setup - saves me from building a backend just for contact form
+emailjs.init("m2jfb_u3RDV3iI6qk");
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -58,16 +58,16 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      // Send email using EmailJS
+      // Using EmailJS to handle form submissions - works great!
       const result = await emailjs.send(
-        "service_bsu9hcz", // Replace with your EmailJS service ID
-        "template_sq9sk64", // Replace with your EmailJS template ID
+        "service_bsu9hcz",
+        "template_sq9sk64",
         {
           from_name: formData.name,
           from_email: formData.email,
           subject: formData.subject,
           message: formData.message,
-          to_email: "the.abdulla@hotmail.com", // Your email
+          to_email: "the.abdulla@hotmail.com",
         }
       );
 
