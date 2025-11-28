@@ -10,10 +10,9 @@ const REST_REVEAL_DELAY = 1200;
 
 const Hero = () => {
   const [showRest, setShowRest] = useState(false);
-  
-  // Resume stored on Google Drive - easier to update than hosting locally
-  const GOOGLE_DRIVE_FILE_ID = "14N4KVv11AzPEdtiS5uq_-_bjk8CEHumh";
 
+  // Resume stored on Google Drive - easier to update than hosting locally
+  const GOOGLE_DRIVE_FILE_ID = "1YiotLJTghPMd3PfpTpsi_bQ-WfJpy-S5";
   const GOOGLE_DRIVE_VIEW_LINK = `https://drive.google.com/file/d/${GOOGLE_DRIVE_FILE_ID}/view?usp=sharing`;
   const GOOGLE_DRIVE_DOWNLOAD_LINK = `https://drive.google.com/uc?export=download&id=${GOOGLE_DRIVE_FILE_ID}`;
 
